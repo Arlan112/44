@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>мое местоположения</title>
+</head>
+<body>
+  <h2>Определение местоположения</h2>
+  <button onclick="getLocation()">Показать мое местоположения</button>
+  <p id="output"></p>
+
+  <script>
+    function geoLocation() {
+    const output = document.getElementById("output")
+    output.textContent = "ожидание разрешения на оределение местополоения...";
+      };
+    if (navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        const mapsLink = `https://www.google.com/maps?q=${lat},${lon}`;
+            }
+        )
+    }
+        output.innerHTML = `
+        <strong>ваши координаты:</strong><<br>
+          Широта: ${lat.toFixed(5)}<br>
+          Долгота: ${lon.toFixed(5)}<br><br>
+          <a href="${mapsLink}" target="_blank">Открыть в Google Maps</a>
+        `;
+        () => {
+            output.textContent = "не удалось получить координаты";
+        }
+      else{
+        output.textContent = "геолоккация не поддерживается вашим раузером";
+    }
+  </script>
+</body>
+</html>
